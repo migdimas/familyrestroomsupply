@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Email signature · Miguel Dimas</title>
+<style>
+  body { margin:0; background:#f4f6fa; color:#002354; font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif; }
+  main { max-width:760px; margin:0 auto; padding:48px 16px 64px; }
+  h1 { font-size:30px; letter-spacing:-.03em; margin:0 0 6px; }
+  p.lead { color:#5b6b85; margin:0 0 32px; }
+  .card { background:#fff; border-radius:20px; padding:28px; margin-bottom:20px; box-shadow:0 1px 3px rgba(0,35,84,.08); }
+  .card h2 { font-size:15px; font-weight:600; color:#5b6b85; margin:0 0 18px; text-transform:uppercase; letter-spacing:.06em; }
+  .sig { overflow-x:auto; padding:18px 0; border-top:1px solid #e6eaf2; border-bottom:1px solid #e6eaf2; }
+  button { margin-top:18px; background:#0074FE; color:#fff; border:0; border-radius:980px; padding:11px 22px; font:600 15px inherit; font-family:inherit; cursor:pointer; }
+  button.ok { background:#1f9d55; }
+  ol { color:#33415c; line-height:1.7; padding-left:20px; margin:0; }
+  ol b { color:#002354; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Email signature</h1>
+  <p class="lead">For miguel@familyrestroomsupply.com (Gmail). Click “Copy signature”, then paste it in Gmail.</p>
+
+  <section class="card">
+    <h2>Miguel Dimas</h2>
+    <div class="sig" id="sig"><table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;font-family:Helvetica,Arial,sans-serif;">
+  <tr>
+    <td style="padding:0 18px 0 0;vertical-align:top;border-right:3px solid #0074FE;">
+      <a href="https://familyrestroomsupply.com/?utm_source=miguel&amp;utm_medium=email&amp;utm_campaign=signature" style="text-decoration:none;"><img src="https://familyrestroomsupply.com/img/logo-sig.png" width="168" height="46" alt="Family Restroom Supply" style="display:block;border:0;width:168px;height:46px;"></a>
+      <div style="font-family:Helvetica,Arial,sans-serif;font-size:12px;color:#5b6b85;margin:10px 0 0;line-height:1.45;">Restrooms that work<br>for every family.</div>
+    </td>
+    <td style="padding:0 0 0 18px;vertical-align:top;">
+      <div style="font-family:Helvetica,Arial,sans-serif;font-size:16px;font-weight:700;color:#002354;letter-spacing:-.2px;margin:0 0 2px;">Miguel Dimas</div>
+      <div style="font-family:Helvetica,Arial,sans-serif;font-size:13px;color:#5b6b85;margin:0 0 12px;">Business Development</div>
+      <div style="font-family:Helvetica,Arial,sans-serif;font-size:13px;line-height:1.7;color:#002354;">
+        <a href="mailto:miguel@familyrestroomsupply.com" style="color:#002354;text-decoration:none;">miguel@familyrestroomsupply.com</a><br>
+        <a href="https://familyrestroomsupply.com/?utm_source=miguel&amp;utm_medium=email&amp;utm_campaign=signature" style="color:#0074FE;text-decoration:none;font-weight:700;">familyrestroomsupply.com</a>
+        <span style="color:#8a97ad;">&nbsp;·&nbsp;Miami, Florida</span>
+      </div>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding:14px 0 0 0;">
+      <div style="font-family:Helvetica,Arial,sans-serif;font-size:12px;color:#CF2834;font-weight:700;">Division 10 · Family &amp; universal restrooms · English · Español</div>
+    </td>
+  </tr>
+</table></div>
+    <button id="copier">Copy signature</button>
+  </section>
+
+  <section class="card">
+    <h2>Add it to Gmail (on a computer)</h2>
+    <ol>
+      <li>On this page, click <b>Copy signature</b>.</li>
+      <li>Open Gmail signed in as <b>miguel@familyrestroomsupply.com</b>.</li>
+      <li>Click the <b>gear</b> at the top right, then <b>See all settings</b>.</li>
+      <li>In the <b>General</b> tab, scroll down to <b>Signature</b> and click <b>Create new</b>. Name it “Family Restroom Supply”.</li>
+      <li>Click in the empty box on the right and paste (<b>Ctrl+V</b>, or <b>Cmd+V</b> on a Mac).</li>
+      <li>Under <b>Signature defaults</b>, choose “Family Restroom Supply” for <b>New emails</b> and for <b>Reply/forward</b>.</li>
+      <li>Scroll to the bottom of the page and click <b>Save Changes</b>.</li>
+      <li>Click <b>Compose</b> to check: the signature should appear with the logo.</li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2>On your phone</h2>
+    <ol>
+      <li>The Gmail app cannot paste a signature with a logo. Do the steps above on a computer first.</li>
+      <li>In the Gmail app: <b>Menu</b> &rsaquo; <b>Settings</b> &rsaquo; your account &rsaquo; <b>Mobile signature</b>. Leave it <b>empty</b>, so the app uses the signature you saved on the computer.</li>
+    </ol>
+  </section>
+</main>
+<script>
+  const b = document.getElementById('copier'), el = document.getElementById('sig');
+  b.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.write([new ClipboardItem({
+        'text/html': new Blob([el.innerHTML], { type: 'text/html' }),
+        'text/plain': new Blob([el.innerText], { type: 'text/plain' })
+      })]);
+    } catch (e) {
+      const r = document.createRange(); r.selectNodeContents(el);
+      const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+      document.execCommand('copy'); s.removeAllRanges();
+    }
+    b.textContent = 'Copied'; b.classList.add('ok');
+    setTimeout(() => { b.textContent = 'Copy signature'; b.classList.remove('ok'); }, 1800);
+  });
+</script>
+</body>
+</html>
